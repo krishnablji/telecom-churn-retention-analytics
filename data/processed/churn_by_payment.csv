@@ -1,0 +1,5 @@
+PaymentMethod,TotalCustomers,ChurnedCustomers,TotalRevenueAtRisk,ChurnRatePercent
+Bank transfer (automatic),1544,258,241102.80000000002,16.71
+Credit card (automatic),1522,232,215359.2,15.24
+Electronic check,2365,1071,1011465.0,45.29
+Mailed check,1612,308,201643.2,19.11

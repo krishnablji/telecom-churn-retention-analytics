@@ -1,0 +1,4 @@
+InternetService,TotalCustomers,ChurnedCustomers,AvgMonthlyCharges,TotalAnnualCharges,ChurnRatePercent
+DSL,2421,459,58.10216852540273,1687984.2,18.96
+Fiber optic,3096,1297,91.50012919896642,3399412.8,41.89
+No,1526,113,21.079193971166447,386002.2,7.4
