@@ -241,7 +241,8 @@ DIVIDE(
     ),
     0
 )
----
+
+```
 ## 3. Calculated Columns 
 
 ### Tenure Cohort Grouping
