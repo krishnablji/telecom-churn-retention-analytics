@@ -4,17 +4,19 @@
 
 The dataset contains 7,043 customer records, of which 1,869 customers churned. The overall churn rate is 26.54%.
 
-The statistical analysis tested the relationship between customer attributes and churn. At a significance level of 0.01, the Chi-square tests found statistically significant associations for Contract, InternetService, PaymentMethod, TechSupport, OnlineSecurity, PaperlessBilling, and SeniorCitizen. Gender was not statistically significant.
+The statistical analysis tested the relationship between customer attributes and churn at a significance level of 0.01:
+- **Chi-square tests** found statistically significant associations for Contract, InternetService, PaymentMethod, TechSupport, OnlineSecurity, PaperlessBilling, and SeniorCitizen. Gender was not statistically significant.
+- **Two-sample Welch t-tests** found statistically significant differences between retained and churned customers for tenure, MonthlyCharges, TotalCharges, and numTechTickets. Administrative tickets (`numAdminTickets`) were not statistically significant.
 
-These results identify associations, not proof that an attribute causes a customer to churn.
+These results identify associations and group differences, not proof that an attribute causes a customer to churn.
 
 ## 1. Key Findings
 
 ### 1. Contract
 
-- The observed churn rate is 42.71% for month-to-month customers, 11.27% for one-year customers, and 2.83% for two-year customers.
-- The Chi-square test found a statistically significant association between Contract and Churn (chi-square = 1184.6, p = 5.86e-258).
-- The analysis script calculates the ratio of the month-to-month churn rate to the long-term-contract churn rate. This is a **relative risk ratio**, not an odds ratio.
+- The observed churn rate is 42.71% for month-to-month customers, 11.27% for one-year customers, and 2.83% for two-year customers (6.76% combined across long-term contracts).
+- The Chi-square test found a statistically significant association between Contract and Churn (chi-square = 1184.60, p = 5.86e-258).
+- Month-to-month customers have a **6.32x higher churn rate** compared to long-term contract customers (42.71% vs. 6.76%). This metric represents a **relative risk ratio**, not an odds ratio.
 
 ### 2. Internet Service
 
@@ -29,8 +31,8 @@ These results identify associations, not proof that an attribute causes a custom
 
 ### 4. Support and Security Services
 
-- TechSupport is significantly associated with Churn (chi-square = 828.2, p = 1.44e-180).
-- OnlineSecurity is significantly associated with Churn (chi-square = 850.0, p = 2.66e-185).
+- TechSupport is significantly associated with Churn (chi-square = 828.20, p = 1.44e-180).
+- OnlineSecurity is significantly associated with Churn (chi-square = 850.00, p = 2.66e-185).
 - The descriptive analysis also indicates higher churn among customers without these services. The association does not establish that adding a service will itself prevent churn.
 
 ### 5. Paperless Billing and Senior Citizen
@@ -44,49 +46,64 @@ These results identify associations, not proof that an attribute causes a custom
 - Gender is not significantly associated with Churn in this test (chi-square = 0.48, p = 0.4866).
 - Do not present gender as a statistically supported churn driver based on this analysis.
 
-### 7. Tenure and Support Tickets
+### 7. Tenure, Charges, and Support Tickets
 
-- The Python script also performs two-sample Welch t-tests comparing retained and churned customers for tenure, MonthlyCharges, numTechTickets, and numAdminTickets.
-- The CSV contains only the Chi-square results; it does not contain the t-test means, statistics, or p-values.
-- Numerical claims about these t-tests should only be included after checking the script's console output or saving the t-test results separately.
+- Two-sample Welch t-tests comparing retained and churned customers show statistically significant differences across four of the five continuous metrics (saved in `docs/ttest_results.csv`):
+  - **Tenure (`tenure`):** Churned customers have significantly shorter tenure on average (**17.98 months** vs. **37.57 months**, t = 34.82, p = 1.20e-232).
+  - **Monthly Charges (`MonthlyCharges`):** Churned customers pay significantly higher monthly charges (**$74.44** vs. **$61.27**, t = -18.41, p = 8.59e-73).
+  - **Total Charges (`TotalCharges`):** Churned customers generate lower cumulative charges (**$1,531.80** vs. **$2,549.91**, t = 18.71, p = 5.90e-75), reflecting their shorter tenure.
+  - **Technical Support Tickets (`numTechTickets`):** Churned customers average nearly 8x more technical support tickets (**1.16** vs. **0.15**, t = -22.08, p = 3.79e-97).
+  - **Administrative Tickets (`numAdminTickets`):** There is no statistically significant difference between churned (**0.47**) and retained (**0.53**) customers (t = 1.70, p = 0.0890).
 
 ## 2. Actionable Retention Recommendations
 
 These are practical actions suggested by the observed patterns. They are recommendations to test, not outcomes proven by the statistical tests.
 
-1. **Contract Migration Incentive:** Test contract renewal offers or clear incentives for migrating month-to-month customers to longer-term plans. Monitor conversion, churn, and revenue.
+1. **Contract Migration Incentive:** Test contract renewal offers or clear incentives for migrating month-to-month customers (6.32x relative risk) to longer-term plans. Monitor conversion, churn, and revenue.
 
-2. **Fiber Optic Customer Experience:** Investigate installation, service reliability, complaints, and support contacts. Identify specific problems affecting customer satisfaction.
+2. **Fiber Optic & Technical Support Experience:** Investigate service reliability, installation quality, and recurring technical issues—particularly for Fiber optic customers and accounts logging multiple technical tickets (mean 1.16 among churned customers vs. 0.15 among retained).
 
-3. **Automatic Payment Incentives:** Examine payment failures and billing friction. Test optional automatic-payment incentives and compare results.
+3. **Automatic Payment Incentives:** Examine payment failures and billing friction among Electronic check users. Test optional automatic-payment incentives and compare results.
 
 4. **Support and Security Bundling:** Evaluate whether customers understand the available Tech Support and Online Security services. Test targeted offers and measure subsequent churn.
 
-5. **Early Customer Retention:** Use tenure cohort analysis and t-test results to identify whether early-tenure customers need additional onboarding and support.
+5. **Early Customer Retention & Pricing Review:** Because churned customers leave much earlier (17.98 months average tenure) while paying higher monthly fees ($74.44/month), test enhanced onboarding and value-reinforcement outreach during the first 18 months.
 
 ## 3. Statistical Test Summary
+
+### Chi-Square Tests (Categorical Features)
 
 | Feature | Chi-square statistic | p-value | Significant at 0.01? |
 |---|---:|---:|---|
 | Contract | 1184.60 | 5.86e-258 | Yes |
+| OnlineSecurity | 850.00 | 2.66e-185 | Yes |
+| TechSupport | 828.20 | 1.44e-180 | Yes |
 | InternetService | 732.31 | 9.57e-160 | Yes |
 | PaymentMethod | 648.14 | 3.68e-140 | Yes |
-| TechSupport | 828.20 | 1.44e-180 | Yes |
-| OnlineSecurity | 850.00 | 2.66e-185 | Yes |
 | PaperlessBilling | 258.28 | 4.07e-58 | Yes |
 | SeniorCitizen | 159.43 | 1.51e-36 | Yes |
 | gender | 0.48 | 0.4866 | No |
 
+### Two-Sample Welch T-Tests (Continuous Metrics)
+
+| Metric | Retained Mean | Churned Mean | t-statistic | p-value | Significant at 0.01? |
+|---|---:|---:|---:|---:|---|
+| tenure | 37.57 | 17.98 | 34.82 | 1.20e-232 | Yes |
+| numTechTickets | 0.15 | 1.16 | -22.08 | 3.79e-97 | Yes |
+| TotalCharges | 2549.91 | 1531.80 | 18.71 | 5.90e-75 | Yes |
+| MonthlyCharges | 61.27 | 74.44 | -18.41 | 8.59e-73 | Yes |
+| numAdminTickets | 0.53 | 0.47 | 1.70 | 0.0890 | No |
+
 ## 4. Important Limitations
 
-- A small p-value indicates evidence of an association; it does not measure the size or business importance of that association.
-- Chi-square results alone do not establish causation or prove that a retention action will work.
-- The CSV currently records categorical Chi-square results only. The script's t-test results are printed but are not saved in that CSV.
-- The contract comparison calculates a relative risk ratio, not an odds ratio.
+- A small p-value indicates evidence of an association or group difference; it does not measure the practical effect size or business importance of that relationship.
+- Chi-square and t-test results alone do not establish causation or prove that a retention intervention will work.
+- All statistical test outputs are exported to `docs/chi_square_results.csv` and `docs/ttest_results.csv` for reproducibility.
+- The contract comparison calculates a relative risk ratio (6.32x), not an odds ratio.
 - Financial impact estimates, such as ARR saved or expected churn reduction, should not be included unless supported by a documented calculation, forecast, or experiment.
 
 ## 5. Conclusion
 
-Contract type, internet service, payment method, Tech Support, Online Security, Paperless Billing, and Senior Citizen status are statistically associated with customer churn in this dataset. Gender is not statistically significant.
+Contract type, internet service, payment method, Tech Support, Online Security, Paperless Billing, Senior Citizen status, tenure, monthly/total charges, and technical support ticket volume are all statistically associated with customer churn in this dataset. Gender and administrative ticket volume are not statistically significant.
 
-The strongest next step is to use these findings to prioritize retention experiments, then measure whether those interventions actually reduce churn and protect revenue.
+The strongest next step is to use these findings to prioritize targeted retention experiments—focusing on month-to-month customers, early-tenure onboarding, higher-tier monthly plans, and technical ticket resolution—and measure whether those interventions reduce churn and protect revenue.
