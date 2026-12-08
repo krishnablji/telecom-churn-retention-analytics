@@ -1,0 +1,6 @@
+Metric,Retained_Mean,Churned_Mean,t_Statistic,p_value,Significant
+tenure,37.57,17.98,34.82,1.195494547260576e-232,True
+MonthlyCharges,61.27,74.44,-18.41,8.592449331547067e-73,True
+TotalCharges,2549.91,1531.8,18.71,5.902580609071861e-75,True
+numTechTickets,0.15,1.16,-22.08,3.790098311056321e-97,True
+numAdminTickets,0.53,0.47,1.7,0.08903315880060808,False
