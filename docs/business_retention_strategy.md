@@ -1,66 +1,92 @@
-# Executive Business Retention Strategy & Stakeholder Insights
-
-> *"The goal is to turn data into information, and information into insight."*
+# Customer Churn: Business Retention Strategy
 
 ## Executive Summary
-An exhaustive analytical and statistical audit was conducted on 7,043 enterprise customer accounts. The current baseline customer attrition rate is **26.54%** (1,869 churned accounts), resulting in **$139,130 in lost Monthly Recurring Revenue (MRR)** and an annualized revenue risk of **$1.67 Million**.
 
----
+The dataset contains 7,043 customer records, of which 1,869 customers churned. The overall churn rate is 26.54%.
 
-## 1. Key Analytical Findings
+The statistical analysis tested the relationship between customer attributes and churn. At a significance level of 0.01, the Chi-square tests found statistically significant associations for Contract, InternetService, PaymentMethod, TechSupport, OnlineSecurity, PaperlessBilling, and SeniorCitizen. Gender was not statistically significant.
 
-### 1. Contract Duration is the #1 Churn Driver
-* **Month-to-month contracts** exhibit an alarming **42.71% churn rate**, accounting for **88.55% of all churned accounts**.
-* In contrast, customers on 1-year and 2-year contracts churn at only **11.27%** and **2.83%** respectively.
-* Statistical odds ratio analysis demonstrates that month-to-month subscribers are **6.32x more likely to churn** than long-term contract holders ($p = 5.86 \times 10^{-258}$).
+These results identify associations, not proof that an attribute causes a customer to churn.
 
-### 2. Fiber Optic Service Friction
-* Fiber optic internet customers churn at **41.89%**, compared to just **18.96%** for DSL and **7.40%** for non-internet accounts.
-* Fiber optic customers have the highest average monthly charges (~$91/mo) and account for **69.4% of total churned volume**.
-* Statistical t-testing reveals technical support ticket volume is **7.7x higher** among churned users (mean = 1.16 tickets) compared to retained users (mean = 0.15 tickets, $p = 3.79 \times 10^{-97}$), indicating reliability and setup dissatisfaction in early months.
+## 1. Key Findings
 
-### 3. Critical 12-Month Onboarding Window
-* **55.48% of all churn occurs within the first 12 months** of tenure.
-* Churn drops precipitously after Year 2: <1 Year (47.44% cohort churn) down to <6 Years (6.61% cohort churn).
-* Early customer onboarding and fast time-to-value represent the greatest financial leverage point.
+### 1. Contract
 
-### 4. Billing Method & Add-On Services
-* **Electronic Check:** Customers paying by electronic check exhibit a **45.29% churn rate** (57.30% of churned users). Automatic payment methods (Bank Transfer & Credit Card) see attrition below 16%.
-* **Support Add-ons:** Customers without Tech Support, Online Security, and Device Protection churn at more than double the rate of customers bundled with these features.
+- The observed churn rate is 42.71% for month-to-month customers, 11.27% for one-year customers, and 2.83% for two-year customers.
+- The Chi-square test found a statistically significant association between Contract and Churn (chi-square = 1184.6, p = 5.86e-258).
+- The analysis script calculates the ratio of the month-to-month churn rate to the long-term-contract churn rate. This is a **relative risk ratio**, not an odds ratio.
 
----
+### 2. Internet Service
 
-## 2. Actionable Strategic Recommendations
+- Observed churn rates are 41.89% for Fiber optic, 18.96% for DSL, and 7.40% for customers with no internet service.
+- InternetService is significantly associated with Churn (chi-square = 732.31, p = 9.57e-160).
 
-| Priority | Strategy | Operational Action | Expected Financial Impact |
-| :---: | :--- | :--- | :--- |
-| **P1** | **Contract Migration Incentive** | Offer a 10% monthly discount or complimentary streaming add-on for migrating month-to-month accounts to an annual commitment. | Shift 15% of M2M to annual, protecting **$250K+ ARR**. |
-| **P2** | **First 90-Day VIP Onboarding** | Deploy proactive outreach from specialized technical onboarding specialists for new Fiber Optic activations within the first 30 days. | Reduce early tech friction by 25%, saving **$120K ARR**. |
-| **P3** | **Security & Support Bundling** | Bundle basic Tech Support and Device Protection automatically into high-tier internet packages instead of offering them as unbundled add-ons. | Reduce Fiber Optic churn by 8-10 points. |
-| **P4** | **Auto-Pay Incentivization** | Provide a one-time $10 account credit for enrolling in Automated Clearing House (ACH) or credit card auto-pay to phase out electronic checks. | Lower billing friction and voluntary cancellation rates. |
+### 3. Payment Method
 
----
+- Electronic check customers have an observed churn rate of 45.29%.
+- PaymentMethod is significantly associated with Churn (chi-square = 648.14, p = 3.68e-140).
+- This supports investigating billing experience and offering convenient automatic-payment options. It does not prove that changing payment method will reduce churn.
 
-## 3. Executive Communication Template
+### 4. Support and Security Services
 
-**To:** Executive Leadership / VP of Customer Success  
-**From:** Lead Data Analyst  
-**Subject:** Proactive Customer Retention & Risk Mitigation Intelligence  
+- TechSupport is significantly associated with Churn (chi-square = 828.2, p = 1.44e-180).
+- OnlineSecurity is significantly associated with Churn (chi-square = 850.0, p = 2.66e-185).
+- The descriptive analysis also indicates higher churn among customers without these services. The association does not establish that adding a service will itself prevent churn.
 
-Dear Janet,
+### 5. Paperless Billing and Senior Citizen
 
-Following our end-to-end audit of our customer base, we have synthesized transactional trends, risk factors, and statistical drivers into an automated analytics workflow and interactive Power BI executive suite.
+- PaperlessBilling is significantly associated with Churn (chi-square = 258.28, p = 4.07e-58).
+- SeniorCitizen is significantly associated with Churn (chi-square = 159.43, p = 1.51e-36).
+- These results show associations. They do not, by themselves, explain the direction or practical size of the differences.
 
-**Key Highlights:**
-1. Our overall churn rate stands at **26.54%** (1,869 accounts), representing **$139K in lost monthly revenue**.
-2. **Contract Type** is our single biggest vulnerability: month-to-month customers represent **88.5% of total churned users**, facing a **6.32x higher attrition risk** than annual subscribers.
-3. Early tenure is critical: **over 55% of all cancellations happen within the first year**, predominantly fueled by fiber optic onboarding friction and unbundled tech support.
+### 6. Gender
 
-**Recommended Next Steps:**
-* Launch our proposed **12-Month Contract Migration Program** with bundled tech support for new sign-ups.
-* Mandate automated retention triggers in CRM when a customer logs $\ge 2$ tech tickets within their first 60 days.
+- Gender is not significantly associated with Churn in this test (chi-square = 0.48, p = 0.4866).
+- Do not present gender as a statistically supported churn driver based on this analysis.
 
-Please review the attached Power BI dashboards for real-time scenario modeling and cohort drill-downs.
+### 7. Tenure and Support Tickets
 
-Warm regards,  
-**Data Analytics Team**
+- The Python script also performs two-sample Welch t-tests comparing retained and churned customers for tenure, MonthlyCharges, numTechTickets, and numAdminTickets.
+- The CSV contains only the Chi-square results; it does not contain the t-test means, statistics, or p-values.
+- Numerical claims about these t-tests should only be included after checking the script's console output or saving the t-test results separately.
+
+## 2. Actionable Retention Recommendations
+
+These are practical actions suggested by the observed patterns. They are recommendations to test, not outcomes proven by the statistical tests.
+
+1. **Contract Migration Incentive:** Test contract renewal offers or clear incentives for migrating month-to-month customers to longer-term plans. Monitor conversion, churn, and revenue.
+
+2. **Fiber Optic Customer Experience:** Investigate installation, service reliability, complaints, and support contacts. Identify specific problems affecting customer satisfaction.
+
+3. **Automatic Payment Incentives:** Examine payment failures and billing friction. Test optional automatic-payment incentives and compare results.
+
+4. **Support and Security Bundling:** Evaluate whether customers understand the available Tech Support and Online Security services. Test targeted offers and measure subsequent churn.
+
+5. **Early Customer Retention:** Use tenure cohort analysis and t-test results to identify whether early-tenure customers need additional onboarding and support.
+
+## 3. Statistical Test Summary
+
+| Feature | Chi-square statistic | p-value | Significant at 0.01? |
+|---|---:|---:|---|
+| Contract | 1184.60 | 5.86e-258 | Yes |
+| InternetService | 732.31 | 9.57e-160 | Yes |
+| PaymentMethod | 648.14 | 3.68e-140 | Yes |
+| TechSupport | 828.20 | 1.44e-180 | Yes |
+| OnlineSecurity | 850.00 | 2.66e-185 | Yes |
+| PaperlessBilling | 258.28 | 4.07e-58 | Yes |
+| SeniorCitizen | 159.43 | 1.51e-36 | Yes |
+| gender | 0.48 | 0.4866 | No |
+
+## 4. Important Limitations
+
+- A small p-value indicates evidence of an association; it does not measure the size or business importance of that association.
+- Chi-square results alone do not establish causation or prove that a retention action will work.
+- The CSV currently records categorical Chi-square results only. The script's t-test results are printed but are not saved in that CSV.
+- The contract comparison calculates a relative risk ratio, not an odds ratio.
+- Financial impact estimates, such as ARR saved or expected churn reduction, should not be included unless supported by a documented calculation, forecast, or experiment.
+
+## 5. Conclusion
+
+Contract type, internet service, payment method, Tech Support, Online Security, Paperless Billing, and Senior Citizen status are statistically associated with customer churn in this dataset. Gender is not statistically significant.
+
+The strongest next step is to use these findings to prioritize retention experiments, then measure whether those interventions actually reduce churn and protect revenue.
