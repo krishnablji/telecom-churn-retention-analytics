@@ -1,9 +1,0 @@
-Feature,Chi2_Statistic,p_value,Significant
-Contract,1184.6,5.863038300673391e-258,True
-InternetService,732.31,9.571788222840544e-160,True
-PaymentMethod,648.14,3.6823546520097993e-140,True
-TechSupport,828.2,1.4430840279998987e-180,True
-OnlineSecurity,850.0,2.661149635176552e-185,True
-PaperlessBilling,258.28,4.073354668665985e-58,True
-SeniorCitizen,159.43,1.510066805092378e-36,True
-gender,0.48,0.48657873605618596,False
