@@ -242,67 +242,29 @@ DIVIDE(
     0
 )
 ---
-
-
-
-
-
-NEEEWW FORMULAEE
-## 2. Operational & Support Measures
-
-### Total Tech Support Tickets
-Total technical support tickets logged by churned users.
-```dax
-Tech Tickets Churned = 
-CALCULATE(
-    SUM('01 Churn-Dataset'[numTechTickets]),
-    '01 Churn-Dataset'[Churn] = "Yes"
-)
-```
-
-### Total Admin Support Tickets
-Administrative and billing tickets logged by churned accounts.
-```dax
-Admin Tickets Churned = 
-CALCULATE(
-    SUM('01 Churn-Dataset'[numAdminTickets]),
-    '01 Churn-Dataset'[Churn] = "Yes"
-)
-```
-
----
-
-## 3. Calculated Columns & Segmentation
+## 3. Calculated Columns 
 
 ### Tenure Cohort Grouping
-Segments customer lifetime into annual operational cohorts.
+Segments customer tenure and labels them.
 ```dax
-Tenure Cohort = 
+Tenure Group =
 SWITCH(
     TRUE(),
-    '01 Churn-Dataset'[tenure] < 12, "< 1 Year",
-    '01 Churn-Dataset'[tenure] < 24, "< 2 Years",
-    '01 Churn-Dataset'[tenure] < 36, "< 3 Years",
-    '01 Churn-Dataset'[tenure] < 48, "< 4 Years",
-    '01 Churn-Dataset'[tenure] < 60, "< 5 Years",
-    "< 6+ Years"
+    Churn[tenure] <= 12, "<1 Year",
+    Churn[tenure] <= 24, "<2 Year",
+    Churn[tenure] <= 36, "<3 Year",
+    Churn[tenure] <= 48, "<4 Year",
+    Churn[tenure] <= 60, "<5 Year",
+    "<6 Year"
 )
 ```
 
-### Risk Stratification Tier
-Dynamic risk index categorizing accounts based on contract commitment, high monthly billing, and support friction.
+### Loss due to churn
+Uses monthly charges to calculate loss due to churn 
 ```dax
-Risk Tier = 
-IF(
-    '01 Churn-Dataset'[Contract] = "Month-to-month" && 
-    '01 Churn-Dataset'[InternetService] = "Fiber optic" && 
-    '01 Churn-Dataset'[tenure] <= 12,
-    "High Risk",
-    IF(
-        '01 Churn-Dataset'[Contract] = "Month-to-month" || 
-        '01 Churn-Dataset'[TechSupport] = "No",
-        "Medium Risk",
-        "Low Risk"
-    )
+Revenue Lost = 
+CALCULATE(
+    SUM(Churn[MonthlyCharges]),
+    Churn[Churn] = "Yes"
 )
 ```
